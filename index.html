@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Clone - TMDB</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar" id="navbar">
+      <div class="nav-left">
+        <a href="#" class="logo" aria-label="Netflix Home">NETFLIX</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#hero">Home</a>
+          <a href="#movies-section">Movies</a>
+          <a href="#tv-section">TV Shows</a>
+          <a href="#my-list-section">My List</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <label for="searchInput" class="sr-only">Search movies or TV shows</label>
+        <input
+          id="searchInput"
+          type="text"
+          class="search-input"
+          placeholder="Search..."
+          aria-label="Search movies and TV shows"
+        />
+        <button id="searchBtn" class="search-btn" type="button">Search</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-tag">Featured This Week</p>
+          <h1 id="heroTitle">Loading...</h1>
+          <p id="heroOverview">Fetching trending movie details...</p>
+          <div class="hero-actions">
+            <button id="heroInfoBtn" class="btn btn-primary" type="button">More Info</button>
+            <button id="heroTrailerBtn" class="btn btn-secondary" type="button">Watch Trailer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-wrapper">
+        <div id="search-section" class="row-section hidden">
+          <h2 class="row-title">Search Results</h2>
+          <div class="movie-row" id="searchRow"></div>
+        </div>
+
+        <div id="movies-section" class="row-section">
+          <h2 class="row-title">Trending</h2>
+          <div class="movie-row" id="trendingRow"></div>
+        </div>
+
+        <div id="tv-section" class="row-section">
+          <h2 class="row-title">Top Rated</h2>
+          <div class="movie-row" id="topRatedRow"></div>
+        </div>
+
+        <div class="row-section">
+          <h2 class="row-title">Action Movies</h2>
+          <div class="movie-row" id="actionRow"></div>
+        </div>
+
+        <div class="row-section">
+          <h2 class="row-title">Comedy Movies</h2>
+          <div class="movie-row" id="comedyRow"></div>
+        </div>
+
+        <div id="my-list-section" class="row-section">
+          <h2 class="row-title">My List</h2>
+          <div class="movie-row" id="myListRow"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="movieModal" class="modal hidden" aria-hidden="true" role="dialog">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-content">
+        <button id="closeModalBtn" class="close-modal-btn" aria-label="Close modal">&times;</button>
+        <h3 id="modalTitle">Movie Title</h3>
+        <p id="modalOverview">Movie overview will appear here.</p>
+        <ul class="meta-list">
+          <li><strong>Rating:</strong> <span id="modalRating">N/A</span></li>
+          <li><strong>Release Date:</strong> <span id="modalDate">N/A</span></li>
+          <li><strong>Type:</strong> <span id="modalType">N/A</span></li>
+        </ul>
+        <div class="modal-actions">
+          <button id="toggleMyListBtn" class="btn btn-primary" type="button">Add to My List</button>
+          <button id="modalTrailerBtn" class="btn btn-secondary" type="button">Watch Trailer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="trailerModal" class="modal hidden" aria-hidden="true" role="dialog">
+      <div class="modal-backdrop" data-close-trailer="true"></div>
+      <div class="trailer-modal-content">
+        <button id="closeTrailerBtn" class="close-modal-btn" aria-label="Close trailer">&times;</button>
+        <div class="trailer-wrapper">
+          <iframe
+            id="trailerFrame"
+            title="Movie Trailer"
+            src=""
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
